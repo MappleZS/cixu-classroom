@@ -1,0 +1,33 @@
+# Portable browser profile & local class records (DO NOT COMMIT)
+browser_data/
+browser/
+
+# Offline audio cache (keep folder readme, ignore bulk audio files)
+audio/*.mp3
+audio/*.wav
+audio/*.ogg
+!audio/离线发音放置说明.txt
+
+# Prevent accidental commit of private student rosters, grade sheets, or backups
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*备份*.json
+*backup*.json
+*名单*
+*成绩*
+
+# Release archives
+*.zip
+*.7z
+*.rar
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+.vscode/
+.idea/
