@@ -1,0 +1,41 @@
+name: 自动云端打包安卓 APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mobile-apk/**'
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 配置 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 配置 Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: 编译词序背词 APK
+        working-directory: mobile-apk
+        run: gradle assembleDebug --no-daemon
+
+      - name: 整理输出 APK 文件
+        run: |
+          mkdir -p dist
+          cp mobile-apk/app/build/outputs/apk/debug/app-debug.apk dist/cixu-vocab-android.apk
+
+      - name: 上传 APK 下载产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: cixu-vocab-android-apk
+          path: dist/cixu-vocab-android.apk
